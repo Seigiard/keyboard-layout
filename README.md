@@ -56,43 +56,16 @@
 
 ![Keyboard Layout with descriptions](./Seigiard-keyboard-layout-with-description.png)
 
-## Проблемы
+## Переключение окон
 
-Куда без проблем. При переназначении клавиши `` ` `` отвалилось переключение между окнами одного приложения (`` win+` ``)
-
-Для решения на биндинг переключения раскладок в karabiner были повешены два дополнительных скрипта:
-
-```clojure
-;; Templates
-:templates {
-  :eng-tilda-mapping "hidutil property --set '{\"UserKeyMapping\": []}'"
-  :cyr-tilda-mapping "hidutil property --set '{\"UserKeyMapping\": [{\"HIDKeyboardModifierMappingSrc\": 0x700000064, \"HIDKeyboardModifierMappingDst\": 0x700000035}, {\"HIDKeyboardModifierMappingSrc\": 0x700000035, \"HIDKeyboardModifierMappingDst\": 0x700000064}]}'"
-}
-
- ;; Input Sources
- :input-sources {
-  :eng-seigiard {:input_source_id "^org.sil.ukelele.keyboardlayout.seigiardlayout.english-seigiardtypography$"}
-  :cyr-seigiard {:input_source_id "^org.sil.ukelele.keyboardlayout.seigiardlayout.cyrillic-seigiardtypography$"}
-}
-
- ;; BINDINGS
- :main [
-  {
-    :des "Left Cmd → Seigiard Eng, Right Cmd → Seigiard Cyr"
-    :rules [
-      [:condi :!rdp :!parallels]
-      [:left_command      :left_command  nil  {:alone [{:input :eng-seigiard} [:eng-tilda-mapping]]}]
-      [:right_command     :right_command nil {:alone [{:input :cyr-seigiard} [:cyr-tilda-mapping]]}]
-    ]
-  }
-]
-```
+Чтобы переключать окна одного приложения, удерживайте ⌘ и нажимайте клавишу слева от 1.
+В обеих раскладках с ⌘ она даёт обратную кавычку. В кириллической раскладке без ⌘ она печатает `ё`, а с Shift — `Ё`.
+Если вы меняли местами клавишу слева от 1 и клавишу рядом с левым Shift через Karabiner или Keylet, отключите эту замену.
 
 ## Установка
 
-- Скачать `.dmg`-файл
-- Открыть `.dmg`-файл
-- Перенести файл раскладки в папку `~/Library/Keyboard Layouts`
+- Возьмите `Seigaird-keyboard.bundle` из каталога `src`. В старом образе DMG нет исправления для переключения окон на клавиатурах ANSI.
+- Перенесите пакет в папку `~/Library/Keyboard Layouts`
 - Возможно, придётся перезагрузить компьютер
 
 Можно попробовать и через инсталятор, сгенерированный Ukelele (лежит в архиве), но его работу я не могу гарантировать.
